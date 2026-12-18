@@ -48,10 +48,3 @@ Note: free Render services sleep when idle, so the first request can take about 
 `POST /api/auth/register|login` · `GET|PUT /api/me` · `GET /api/me/orders` · `GET /api/orders/:id` · `POST /api/orders/:id/{claim-paid|confirm-payment|reject-payment|razorpay|razorpay/verify|received|cancel|rate}` · `POST /api/webhooks/razorpay` · `POST /api/items/:id/report` · `GET /api/admin/reports` · `GET /api/items?status=&category=&q=` · `GET /api/items/:id` · `POST /api/items` (auth) · `POST /api/items/:id/bids` (auth) · `GET /api/me/dashboard` (auth)
 Socket events: `item:join`, `bid:new`, `auction:closed`, `auction:list-changed`.
 
-## Resume bullets (fill in your own numbers after load-testing)
-**CampusBid**: real-time campus auction platform | [Live demo] | [GitHub]
-*React, Node.js, Express, PostgreSQL, Redis, BullMQ, Socket.IO, JWT, Cloudinary, Prometheus, Docker*
-- Built race-safe bidding using PostgreSQL row locks; verified with a concurrency test where 8 simultaneous identical bids yield exactly one winner.
-- Implemented automatic auction close with BullMQ delayed jobs on Redis, plus anti-sniping time extension and Redis-based rate limiting.
-- Added UPI and Razorpay payments (HMAC signature and webhook verification), an order lifecycle with ratings, and email notifications through a retrying BullMQ queue; added report and admin moderation.
-- Delivered live bid updates, countdowns and price-history charts with Socket.IO, React, Zustand and Recharts; instrumented the API with Prometheus metrics and containerised it with Docker.
