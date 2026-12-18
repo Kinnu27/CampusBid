@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: campusbid }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 3s, retries: 20 }
+  redis:
+    image: redis:7-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 3s, retries: 20 }
+  server:
+    build: ./server
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/campusbid
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: change-me-in-production
+      CLIENT_ORIGIN: http://localhost:8080
+      APP_URL: http://localhost:8080
+      ADMIN_EMAILS: you@example.com        # accounts with these emails get the Admin page
+      # SMTP_URL: smtps://user:app-password@smtp.gmail.com   # real emails (otherwise logged to console)
+      # RAZORPAY_KEY_ID: rzp_test_xxx
+      # RAZORPAY_KEY_SECRET: xxx
+      # RAZORPAY_WEBHOOK_SECRET: xxx
+    ports: ["4000:4000"]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
+  client:
+    build: ./client
+    ports: ["8080:80"]
+    depends_on: [server]
+volumes:
+  pgdata:
