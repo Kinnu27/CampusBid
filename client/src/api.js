@@ -11,7 +11,8 @@ export const API_URL = (
 ).replace(/\/+$/, '');
 
 export const api = axios.create({
-  baseURL: `${API_URL}/api`
+  baseURL: `${API_URL}/api`,
+  timeout: 60000
 });
 
 console.log('API URL:', API_URL);
