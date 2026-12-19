@@ -1,4 +1,3 @@
-
 import 'express-async-errors';
 import http from 'http';
 import express from 'express';
@@ -19,10 +18,18 @@ const app = express();
 const server = http.createServer(app);
 
 // CORS configuration
+// CORS configuration
 const origin = [
+  'https://campus-bid-lime.vercel.app',
   'https://campus-bid-tau.vercel.app',
-  'http://localhost:5173'
+  'http://localhost:5173',
+  ...config.clientOrigin
+    .split(',')
+    .map(url => url.trim().replace(/\/+$/, ''))
+    .filter(url => url && url !== '*')
 ];
+
+console.log('Allowed CORS origins:', origin);
 
 const corsOptions = {
   origin,
