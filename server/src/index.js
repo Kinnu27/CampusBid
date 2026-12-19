@@ -70,6 +70,27 @@ app.get('/health', async (_req, res) => {
   }
 });
 
+// PostgreSQL test
+app.get('/health/db', async (_req, res) => {
+  try {
+    await pool.query('SELECT 1');
+    res.json({ postgres: 'connected' });
+  } catch (err) {
+    console.error('PostgreSQL error:', err);
+    res.status(503).json({ postgres: 'failed' });
+  }
+});
+
+// Redis test
+app.get('/health/redis', async (_req, res) => {
+  try {
+    await redis.ping();
+    res.json({ redis: 'connected' });
+  } catch (err) {
+    console.error('Redis error:', err);
+    res.status(503).json({ redis: 'failed' });
+  }
+});
 // Metrics
 app.get('/metrics', async (_req, res) => {
   res.set('Content-Type', register.contentType);
